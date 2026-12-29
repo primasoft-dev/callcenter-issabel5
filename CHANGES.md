@@ -7,6 +7,21 @@ entries) and `CHANGELOG_OLD.md` (release notes up to 5.0.0-10).
 
 ---
 
+## 5.7.44
+
+- Bug fix: Incoming Calls Monitoring opens on a new installation; since 5.5.40 it showed only "Access denied for user 'asterisk'", because its configuration did not name the module's own database login
+- Bug fix: the agent console's login, break and hold totals count the whole shift again on a new installation; since 5.5.40 they read the database as `asterisk`, were refused, and restarted from zero at every page refresh, call or break
+- Bug fix: Agents Monitoring's login, break, hold and call totals had the same fault and read zero
+- Removed: the "Force more calls per agent" option of the Configuration page; the dialer never used it. A saved value is ignored
+- Improve: the RPM spec is now `build/5.0/callcenter-community.spec` (was `issabel-callcenter.spec`) and follows the layout of Issabel's own module specs
+- Bug fix: the RPM requires what the module uses and did not name: `issabel-reports` (trunk and queue libraries), `php-process`, `php-mysqlnd`, `php-pdo`, `php-xml`, `mariadb-server`, and the commands its scripts call
+- Bug fix: on a box with the previous package, `issabel-callcenter`, `dnf` refuses with one clear line; it printed about 900 lines of file conflicts. `dnf --allowerasing` replaces the old package and keeps the menu and the service
+- Improve: an RPM update keeps the edits made in `dialerd.conf` and in the two logrotate files; the database login in `dialerd.conf` is still set to the module's own
+- Improve: an RPM update leaves a dialer that was disabled and stopped as it was, and clears the web interface's template cache
+- Improve: a step that fails during the RPM installation no longer stops the next ones; the end names the failed steps and how to finish. MariaDB is started first when it is stopped
+- Improve: removing the RPM also removes its log folder and an empty `/etc/issabel`
+- Removed: the RPM's second copy of the dialer under `/usr/share/issabel/module_installer/callcenter/setup`
+
 ## 5.6.43
 
 - Improve: the product is called "Call Center Community Edition" in every text it shows: RPM summary, install, update and remove scripts, service description, dashboard label, dialplan log lines, dialer log and documents; package, service, file and folder names stay

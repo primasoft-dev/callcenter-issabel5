@@ -83,7 +83,7 @@ rpmbuild -bb \
     --define "cc_version $cc_version" \
     --define "cc_release $cc_release" \
     --define "cc_date $DATE" \
-    "$SCRIPT_DIR/issabel-callcenter.spec"
+    "$SCRIPT_DIR/callcenter-community.spec"
 
 # Exactly one noarch RPM, named after the version just built.
 RPM_BUILT="$(ls "$TOPDIR"/RPMS/noarch/issabel-callcenter-ce-${cc_version}-${cc_release}*.noarch.rpm)"

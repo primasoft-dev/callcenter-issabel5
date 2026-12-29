@@ -39,10 +39,9 @@ bash build/5.0/build-rpm.sh
 # outside the last field) through primasoft-dev/rpm-package-action: artifact
 # plus the v<VERSION> Release; by hand from the Actions tab, artifact only.
 # Install the produced package with:
-rpm -Uvh issabel-callcenter-ce-<version>-<release>.el8.noarch.rpm
-# An RPM-installed box is updated with `rpm -Uvh <newer RPM>` (or
-# `dnf upgrade issabel-callcenter-ce`) and removed with
-# `rpm -e issabel-callcenter-ce` (the call_center database is kept).
+dnf install ./issabel-callcenter-ce-<version>-<release>.el8.noarch.rpm
+# An RPM-installed box is updated with `dnf upgrade ./<newer RPM>` and removed
+# with `dnf remove issabel-callcenter-ce` (the call_center database is kept).
 # On an RPM-installed box the three shell scripts above refuse and name
 # the rpm command to use instead.
 # On a box that still has the previous package, issabel-callcenter, the

@@ -106,7 +106,7 @@ jobs:
         uses: primasoft-dev/rpm-package-action@v5.1.2
         with:
           path: .
-          spec: build/5.0/issabel-callcenter.spec
+          spec: build/5.0/callcenter-community.spec
           distro: rocky-8
           build-command: bash build/5.0/build-rpm.sh
       # The dist tag comes from the build container, so it is checked, not

@@ -415,10 +415,9 @@ function consultarTiempoBreakAgentes($datetimeStart = NULL, $datetimeEnd = NULL)
     $result = array('breakTimes' => array(), 'holdNames' => array());
 
     try {
-        $pDB = new PDO(
-            'mysql:host=localhost;dbname=call_center;charset=utf8',
-            'asterisk', 'asterisk'
-        );
+        $oDB = new paloDB($arrConf['cadena_dsn']);
+        if ($oDB->connStatus) return $result;
+        $pDB = $oDB->conn;
         $pDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         return $result;
@@ -479,10 +478,10 @@ function consultarTiempoHoldAgentes($datetimeStart = NULL, $datetimeEnd = NULL)
     $result = array();
 
     try {
-        $pDB = new PDO(
-            'mysql:host=localhost;dbname=call_center;charset=utf8',
-            'asterisk', 'asterisk'
-        );
+        global $arrConf;
+        $oDB = new paloDB($arrConf['cadena_dsn']);
+        if ($oDB->connStatus) return $result;
+        $pDB = $oDB->conn;
         $pDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         return $result;
@@ -536,10 +535,10 @@ function consultarTiempoLoginAgentes($datetimeStart = NULL, $datetimeEnd = NULL)
     $result = array();
 
     try {
-        $pDB = new PDO(
-            'mysql:host=localhost;dbname=call_center;charset=utf8',
-            'asterisk', 'asterisk'
-        );
+        global $arrConf;
+        $oDB = new paloDB($arrConf['cadena_dsn']);
+        if ($oDB->connStatus) return $result;
+        $pDB = $oDB->conn;
         $pDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         return $result;
@@ -592,10 +591,10 @@ function consultarLlamadasAgentes($datetimeStart = NULL, $datetimeEnd = NULL)
     $result = array();
 
     try {
-        $pDB = new PDO(
-            'mysql:host=localhost;dbname=call_center;charset=utf8',
-            'asterisk', 'asterisk'
-        );
+        global $arrConf;
+        $oDB = new paloDB($arrConf['cadena_dsn']);
+        if ($oDB->connStatus) return $result;
+        $pDB = $oDB->conn;
         $pDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         return $result;

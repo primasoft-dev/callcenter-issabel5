@@ -2446,10 +2446,10 @@ function agentConsole_consultarTiempoBreakAgentes($datetimeStart = NULL, $dateti
     $result = array('breakTimes' => array(), 'holdNames' => array());
 
     try {
-        $pDB = new PDO(
-            'mysql:host=localhost;dbname=call_center;charset=utf8',
-            'asterisk', 'asterisk'
-        );
+        global $arrConf;
+        $oDB = new paloDB($arrConf['cadena_dsn']);
+        if ($oDB->connStatus) return $result;
+        $pDB = $oDB->conn;
         $pDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         return $result;
@@ -2505,10 +2505,10 @@ function agentConsole_consultarTiempoHoldAgentes($datetimeStart = NULL, $datetim
     $result = array();
 
     try {
-        $pDB = new PDO(
-            'mysql:host=localhost;dbname=call_center;charset=utf8',
-            'asterisk', 'asterisk'
-        );
+        global $arrConf;
+        $oDB = new paloDB($arrConf['cadena_dsn']);
+        if ($oDB->connStatus) return $result;
+        $pDB = $oDB->conn;
         $pDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         return $result;
@@ -2559,10 +2559,10 @@ function agentConsole_consultarTiempoLoginAgentes($datetimeStart = NULL, $dateti
     $result = array();
 
     try {
-        $pDB = new PDO(
-            'mysql:host=localhost;dbname=call_center;charset=utf8',
-            'asterisk', 'asterisk'
-        );
+        global $arrConf;
+        $oDB = new paloDB($arrConf['cadena_dsn']);
+        if ($oDB->connStatus) return $result;
+        $pDB = $oDB->conn;
         $pDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         return $result;
